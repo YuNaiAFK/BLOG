@@ -63,7 +63,8 @@ npm run preview   # 预览构建产物
 ```yaml
 ---
 title: 文章标题
-date: "2026-01-01"
+date: "2026-01-01"          # 只要日期；或带时区的完整时间，如 "2026-10-19T19:53:50+08:00"
+# updated: "2026-10-31T01:45:22+08:00"   # 可选，文章页会显示「更新于」
 description: 一句话摘要，会显示在卡片、搜索结果和 SEO 元信息里。
 tags:
   - 标签一
@@ -76,7 +77,7 @@ draft: false
 
 - `description` 必填；`tags` 可省略；`draft: true` 的文章不会生成页面。
 - 图片放在 `static/images/`，正文里用 `/images/xxx.png` 引用。
-- 文章日期按 UTC 解析并原样显示为 `YYYY-MM-DD`。
+- 纯日期按 UTC 零点解析、按 `Asia/Shanghai` 显示为 `YYYY-MM-DD`；带时区的时间戳（如 `+08:00`）会额外显示到分钟（`YYYY-MM-DD HH:mm`），并可用 `updated` 标注更新时间。
 - 新增/修改标签不需要额外配置，标签页与搜索索引会在 `npm run build` 时自动生成。
 
 ## 路由一览

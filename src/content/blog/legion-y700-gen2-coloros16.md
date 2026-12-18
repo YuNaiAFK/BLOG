@@ -1,6 +1,7 @@
 ---
 title: 联想拯救者Y700二代刷入ColorOS 16
-date: "2026-10-19"
+date: "2026-10-19T19:53:50+08:00"
+updated: "2026-10-31T01:45:22+08:00"
 description: "为联想拯救者 Y700 二代（TB320FC）刷入 ColorOS 16 的教程：ROM 下载与 9008 / fastboot 一体包的一键刷入方法。"
 tags:
   - 联想拯救者Y700

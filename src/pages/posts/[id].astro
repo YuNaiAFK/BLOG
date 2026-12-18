@@ -5,7 +5,8 @@ import Toc from '../../components/Toc.astro';
 import {
   getSortedPosts,
   postPath,
-  formatDate,
+  formatPostDate,
+  formatDateTime,
   readingMinutes,
   tagPath,
   type BlogPost,
@@ -31,14 +32,21 @@ interface Props {
 
 const { post, prev, next } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, description, date, tags } = post.data;
+const { title, description, date, updated, tags } = post.data;
 ---
 <BaseLayout title={title} description={description} type="article" publishedTime={date}>
   <div class="wrap">
     <article class="post">
       <header class="post-header">
         <div class="post-header-top">
-          <time class="post-date" datetime={date.toISOString()}>{formatDate(date)}</time>
+          <time class="post-date" datetime={date.toISOString()}>{formatPostDate(date)}</time>
+          {
+            updated && updated.getTime() !== date.getTime() && (
+              <span class="post-updated">
+                更新于 <time datetime={updated.toISOString()}>{formatDateTime(updated)}</time>
+              </span>
+            )
+          }
           <span class="post-read">{readingMinutes(post.body)} 分钟阅读</span>
         </div>
         <h1>{title}</h1>

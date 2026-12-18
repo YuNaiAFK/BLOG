@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate, postPath, readingMinutes, tagPath } from '../lib/posts';
+import { formatPostDate, postPath, readingMinutes, tagPath } from '../lib/posts';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -11,7 +11,7 @@ const { title, description, date, tags } = post.data;
 ---
 <article class="post-row">
   <div class="post-row-meta">
-    <time class="post-date" datetime={date.toISOString()}>{formatDate(date)}</time>
+    <time class="post-date" datetime={date.toISOString()}>{formatPostDate(date)}</time>
     <span class="post-read">{readingMinutes(post.body)} 分钟阅读</span>
   </div>
   <div class="post-row-body">

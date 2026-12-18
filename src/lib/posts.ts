@@ -12,13 +12,68 @@ export function postPath(post: BlogPost): string {
   return `/posts/${post.id}/`;
 }
 
-/** 输出 YYYY-MM-DD。front matter 里的日期按 UTC 解析，这里直接用 UTC 取值。 */
+const shanghaiFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Shanghai',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hourCycle: 'h23',
+});
+
+interface DateParts {
+  year: string;
+  month: string;
+  day: string;
+  hour: string;
+  minute: string;
+  second: string;
+}
+
+function getParts(date: Date): DateParts {
+  const result: Record<string, string> = {};
+  for (const part of shanghaiFormatter.formatToParts(date)) {
+    if (part.type !== 'literal') result[part.type] = part.value;
+  }
+  return result as unknown as DateParts;
+}
+
+/** 按 Asia/Shanghai 时区输出 YYYY-MM-DD。 */
 export function formatDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
+  const p = getParts(date);
+  return `${p.year}-${p.month}-${p.day}`;
 }
 
 export function formatMonthDay(date: Date): string {
-  return date.toISOString().slice(5, 10);
+  return formatDate(date).slice(5, 10);
+}
+
+/** 按 Asia/Shanghai 时区输出 YYYY-MM-DD HH:mm。 */
+export function formatDateTime(date: Date): string {
+  const p = getParts(date);
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+}
+
+/** 纯日期（YYYY-MM-DD）会被解析为 UTC 零点；带时区的时间戳则不是。 */
+export function hasExplicitTime(date: Date): boolean {
+  return (
+    date.getUTCHours() !== 0 ||
+    date.getUTCMinutes() !== 0 ||
+    date.getUTCSeconds() !== 0 ||
+    date.getUTCMilliseconds() !== 0
+  );
+}
+
+/** 列表与文章头使用：只有日期时显示 YYYY-MM-DD，带时间时显示到分钟。 */
+export function formatPostDate(date: Date): string {
+  return hasExplicitTime(date) ? formatDateTime(date) : formatDate(date);
+}
+
+/** 年份按 Asia/Shanghai 时区计算，避免跨年时间戳被分到错误年份。 */
+export function getPostYear(date: Date): number {
+  return Number(getParts(date).year);
 }
 
 /** 粗略估算阅读时间：中文 350 字/分钟，英文 200 词/分钟。 */

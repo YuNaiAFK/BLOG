@@ -1,12 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getSortedPosts, postPath, formatDate, formatMonthDay, tagPath } from '../lib/posts';
+import {
+  getSortedPosts,
+  postPath,
+  formatDate,
+  formatMonthDay,
+  getPostYear,
+  tagPath,
+} from '../lib/posts';
 
 const posts = await getSortedPosts();
 
 const years = new Map<number, typeof posts>();
 for (const post of posts) {
-  const year = post.data.date.getUTCFullYear();
+  const year = getPostYear(post.data.date);
   const list = years.get(year) ?? [];
   list.push(post);
   years.set(year, list);

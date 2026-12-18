@@ -612,6 +612,16 @@ button {
   color: var(--muted);
 }
 
+.post-updated {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.post-updated time {
+  font-variant-numeric: tabular-nums;
+}
+
 .post-row-title {
   margin: 0;
   font-size: clamp(1.25rem, 2.1vw, 1.5rem);
