@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="搜索" description="搜索白子博客的全部文章：按关键词查找标题、标签、简介和正文。">
+  <div class="wrap narrow">
+    <header class="page-head">
+      <p class="eyebrow">SEARCH</p>
+      <h1>搜索</h1>
+      <p class="page-desc">输入关键词，在全部文章中查找标题、标签与正文内容。</p>
+    </header>
+
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="m16 16 4.5 4.5" />
+      </svg>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="搜索文章…"
+        aria-label="搜索文章"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd>/</kbd>
+    </div>
+    <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+    <ol id="search-results" class="search-results"></ol>
+    <noscript>
+      <p class="search-empty">搜索需要启用 JavaScript。</p>
+    </noscript>
+  </div>
+
+  <script>
+    interface SearchEntry {
+      title: string;
+      url: string;
+      date: string;
+      tags: string[];
+      description: string;
+      content: string;
+    }
+
+    const input = document.getElementById('search-input') as HTMLInputElement | null;
+    const statusEl = document.getElementById('search-status');
+    const resultsEl = document.getElementById('search-results');
+
+    if (input && statusEl && resultsEl) {
+      let entries: SearchEntry[] | null = null;
+      let loadFailed = false;
+      const defaultStatus = '试试搜索：TWRP、PixelOS、Magisk、Y700';
+
+      const load = async () => {
+        try {
+          const response = await fetch('/search-index.json');
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          entries = (await response.json()) as SearchEntry[];
+        } catch (error) {
+          loadFailed = true;
+          console.error('搜索索引加载失败', error);
+        }
+      };
+
+      const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+      const appendHighlighted = (parent: HTMLElement, text: string, terms: string[]) => {
+        if (terms.length === 0) {
+          parent.textContent = text;
+          return;
+        }
+        const pattern = new RegExp(`(${terms.map(escapeRegExp).join('|')})`, 'gi');
+        let lastIndex = 0;
+        for (const match of text.matchAll(pattern)) {
+          const index = match.index ?? 0;
+          if (index > lastIndex) parent.append(document.createTextNode(text.slice(lastIndex, index)));
+          const mark = document.createElement('mark');
+          mark.textContent = match[0];
+          parent.append(mark);
+          lastIndex = index + match[0].length;
+        }
+        if (lastIndex < text.length) parent.append(document.createTextNode(text.slice(lastIndex)));
+      };
+
+      const makeSnippet = (entry: SearchEntry, terms: string[]) => {
+        const source = entry.content || entry.description || '';
+        const lower = source.toLowerCase();
+        let found = -1;
+        for (const term of terms) {
+          const index = lower.indexOf(term);
+          if (index !== -1 && (found === -1 || index < found)) found = index;
+        }
+        if (found === -1) return source.slice(0, 110);
+        const start = Math.max(0, found - 40);
+        const end = Math.min(source.length, found + 100);
+        return `${start > 0 ? '…' : ''}${source.slice(start, end)}${end < source.length ? '…' : ''}`;
+      };
+
+      const render = (rawQuery: string) => {
+        resultsEl.replaceChildren();
+        const query = rawQuery.trim();
+
+        if (!entries) {
+          statusEl.textContent = loadFailed ? '搜索索引加载失败，请稍后再试。' : '正在加载搜索索引…';
+          return;
+        }
+        if (!query) {
+          statusEl.textContent = defaultStatus;
+          return;
+        }
+
+        const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+        const scored: { entry: SearchEntry; score: number }[] = [];
+
+        for (const entry of entries) {
+          const title = entry.title.toLowerCase();
+          const tags = entry.tags.join(' ').toLowerCase();
+          const description = entry.description.toLowerCase();
+          const haystack = `${title} ${tags} ${description} ${entry.content.toLowerCase()}`;
+          if (!terms.every((term) => haystack.includes(term))) continue;
+
+          let score = 0;
+          for (const term of terms) {
+            if (title.includes(term)) score += 8;
+            if (tags.includes(term)) score += 4;
+            if (description.includes(term)) score += 2;
+            score += Math.min(5, haystack.split(term).length - 1);
+          }
+          scored.push({ entry, score });
+        }
+
+        scored.sort((a, b) => b.score - a.score);
+
+        if (scored.length === 0) {
+          statusEl.textContent = `没有找到与「${query}」相关的文章`;
+          return;
+        }
+        statusEl.textContent = `找到 ${scored.length} 篇相关文章`;
+
+        for (const { entry } of scored) {
+          const item = document.createElement('li');
+          item.className = 'search-result';
+
+          const heading = document.createElement('h3');
+          heading.className = 'search-result-title';
+          const link = document.createElement('a');
+          link.href = entry.url;
+          appendHighlighted(link, entry.title, terms);
+          heading.append(link);
+
+          const meta = document.createElement('p');
+          meta.className = 'search-result-meta';
+          meta.textContent = [entry.date, entry.tags.map((tag) => `#${tag}`).join(' ')].filter(Boolean).join(' · ');
+
+          const desc = document.createElement('p');
+          desc.className = 'search-result-desc';
+          appendHighlighted(desc, makeSnippet(entry, terms), terms);
+
+          item.append(heading, meta, desc);
+          resultsEl.append(item);
+        }
+      };
+
+      let timer: number | undefined;
+      input.addEventListener('input', () => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => render(input.value), 120);
+        const url = new URL(window.location.href);
+        if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+        else url.searchParams.delete('q');
+        window.history.replaceState(null, '', url);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (
+          event.key === '/' &&
+          document.activeElement !== input &&
+          !(event.target instanceof HTMLInputElement) &&
+          !(event.target instanceof HTMLTextAreaElement)
+        ) {
+          event.preventDefault();
+          input.focus();
+        }
+      });
+
+      const initial = new URLSearchParams(window.location.search).get('q') ?? '';
+      input.value = initial;
+      statusEl.textContent = '正在加载搜索索引…';
+      load().then(() => render(initial));
+      if (initial) input.focus();
+    }
+  </script>
+</BaseLayout>

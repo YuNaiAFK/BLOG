@@ -1,8 +1,19 @@
+# dependencies
+node_modules/
+
+# build output (Cloudflare Pages publishes this directory)
+public/
+dist/
+.astro/
+
+# misc
 .DS_Store
 Thumbs.db
-db.json
 *.log
-node_modules/
-public/
-.deploy*/
-_multiconfig.yml
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# local tooling artifacts
+.dsh-acl-reports/

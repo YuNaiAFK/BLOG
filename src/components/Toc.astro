@@ -1,0 +1,57 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const headings = Astro.props.headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+{
+  headings.length > 0 && (
+    <nav class="toc" aria-label="文章目录">
+      <p class="toc-title">目录</p>
+      <ul class="toc-list">
+        {headings.map((heading) => (
+          <li class:list={['toc-item', `toc-depth-${heading.depth}`]}>
+            <a class="toc-link" href={`#${heading.slug}`}>
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<script>
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-link'));
+  if (tocLinks.length > 0) {
+    const linkById = new Map<string, HTMLAnchorElement>();
+    for (const link of tocLinks) {
+      linkById.set(decodeURIComponent(link.hash.slice(1)), link);
+    }
+
+    const setActive = (id: string) => {
+      for (const link of tocLinks) link.classList.remove('active');
+      linkById.get(id)?.classList.add('active');
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: '-90px 0px -70% 0px', threshold: 0 },
+    );
+
+    document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]').forEach((heading) => {
+      observer.observe(heading);
+    });
+  }
+</script>

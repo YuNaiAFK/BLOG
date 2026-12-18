@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSortedPosts, getAllTags, tagPath } from '../../lib/posts';
+
+const posts = await getSortedPosts();
+const tags = getAllTags(posts);
+---
+<BaseLayout title="标签" description="按标签浏览白子博客的全部文章。">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">TAGS</p>
+      <h1>标签</h1>
+      <p class="page-desc">共 {tags.length} 个标签。挑一个感兴趣的话题开始吧。</p>
+    </header>
+    <div class="tag-cloud tag-cloud-large">
+      {
+        tags.map((tag) => (
+          <a class:list={['tag-chip', { 'tag-chip-lg': tag.count >= 2 }]} href={tagPath(tag.name)}>
+            #{tag.name}
+            <span class="tag-count">{tag.count}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

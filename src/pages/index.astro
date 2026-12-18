@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostRow from '../components/PostRow.astro';
+import { getSortedPosts, getAllTags, tagPath, formatDate } from '../lib/posts';
+
+const posts = await getSortedPosts();
+const tags = getAllTags(posts);
+const latest = posts[0];
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="hero-eyebrow">SHIROKO'S BLOG · 白子的数字角落</p>
+      <h1 class="hero-title">把折腾的<span class="hero-mark">过程</span>，<br />认真记下来。</h1>
+      <p class="hero-lead">
+        手机刷机、ROM 折腾，以及一些二次元与技术随笔。愿这些记录，能帮到同样爱折腾的你。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/archives/">浏览全部文章 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/about/">关于白子</a>
+      </div>
+      <dl class="hero-stats">
+        <div>
+          <dt>文章</dt>
+          <dd>{posts.length}</dd>
+        </div>
+        <div>
+          <dt>标签</dt>
+          <dd>{tags.length}</dd>
+        </div>
+        <div>
+          <dt>最近更新</dt>
+          <dd>{latest ? formatDate(latest.data.date) : '—'}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="latest-title">
+    <div class="section-head">
+      <h2 class="section-title" id="latest-title"><span class="section-index">01</span> 最近更新</h2>
+      <a class="section-link" href="/archives/">全部文章 →</a>
+    </div>
+    <div class="post-list">
+      {posts.map((post) => <PostRow post={post} />)}
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="tags-title">
+    <div class="section-head">
+      <h2 class="section-title" id="tags-title"><span class="section-index">02</span> 按标签浏览</h2>
+      <a class="section-link" href="/tags/">全部标签 →</a>
+    </div>
+    <div class="tag-cloud">
+      {
+        tags.map((tag) => (
+          <a class="tag-chip" href={tagPath(tag.name)}>
+            #{tag.name}
+            <span class="tag-count">{tag.count}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

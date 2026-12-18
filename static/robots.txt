@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dhqz.edu.eu.org/sitemap-index.xml

@@ -1,0 +1,93 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Toc from '../../components/Toc.astro';
+import {
+  getSortedPosts,
+  postPath,
+  formatDate,
+  readingMinutes,
+  tagPath,
+  type BlogPost,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  return posts.map((post, index) => ({
+    params: { id: post.id },
+    props: {
+      post,
+      prev: index < posts.length - 1 ? posts[index + 1] : undefined,
+      next: index > 0 ? posts[index - 1] : undefined,
+    },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+  prev?: BlogPost;
+  next?: BlogPost;
+}
+
+const { post, prev, next } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, date, tags } = post.data;
+---
+<BaseLayout title={title} description={description} type="article" publishedTime={date}>
+  <div class="wrap">
+    <article class="post">
+      <header class="post-header">
+        <div class="post-header-top">
+          <time class="post-date" datetime={date.toISOString()}>{formatDate(date)}</time>
+          <span class="post-read">{readingMinutes(post.body)} 分钟阅读</span>
+        </div>
+        <h1>{title}</h1>
+        <p class="post-lede">{description}</p>
+        {
+          tags.length > 0 && (
+            <div class="post-tags">
+              {tags.map((tag) => (
+                <a class="tag" href={tagPath(tag)}>#{tag}</a>
+              ))}
+            </div>
+          )
+        }
+      </header>
+
+      <div class="post-layout">
+        <div class="prose">
+          <Content />
+        </div>
+        <aside class="post-aside">
+          <Toc headings={headings} />
+        </aside>
+      </div>
+
+      <footer class="post-foot">
+        <nav class="post-prevnext" aria-label="上一篇与下一篇">
+          {
+            prev ? (
+              <a class="prevnext-card prev" href={postPath(prev)} rel="prev">
+                <span class="prevnext-label">← 上一篇</span>
+                <span class="prevnext-title">{prev.data.title}</span>
+              </a>
+            ) : (
+              <span class="prevnext-card is-empty" aria-hidden="true" />
+            )
+          }
+          {
+            next ? (
+              <a class="prevnext-card next" href={postPath(next)} rel="next">
+                <span class="prevnext-label">下一篇 →</span>
+                <span class="prevnext-title">{next.data.title}</span>
+              </a>
+            ) : (
+              <span class="prevnext-card is-empty" aria-hidden="true" />
+            )
+          }
+        </nav>
+        <p class="post-foot-back"><a href="/archives/">← 返回全部文章</a></p>
+      </footer>
+    </article>
+  </div>
+</BaseLayout>

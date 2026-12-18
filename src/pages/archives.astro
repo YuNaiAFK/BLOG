@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSortedPosts, postPath, formatDate, formatMonthDay, tagPath } from '../lib/posts';
+
+const posts = await getSortedPosts();
+
+const years = new Map<number, typeof posts>();
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear();
+  const list = years.get(year) ?? [];
+  list.push(post);
+  years.set(year, list);
+}
+const yearList = [...years.entries()].sort((a, b) => b[0] - a[0]);
+---
+<BaseLayout title="文章" description="白子博客的全部文章归档，按年份排列。">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">ARCHIVES</p>
+      <h1>文章</h1>
+      <p class="page-desc">共 {posts.length} 篇文章，按年份排列。记录每一次刷机与折腾。</p>
+    </header>
+
+    {
+      yearList.map(([year, yearPosts]) => (
+        <section class="year-group" aria-label={`${year} 年的文章`}>
+          <h2 class="year-title">
+            {year} <span>{yearPosts.length} 篇</span>
+          </h2>
+          <ol class="archive-rows">
+            {yearPosts.map((post) => (
+              <li class="archive-row">
+                <time datetime={formatDate(post.data.date)}>{formatMonthDay(post.data.date)}</time>
+                <a class="archive-title" href={postPath(post)}>
+                  {post.data.title}
+                </a>
+                <span class="archive-tags">
+                  {post.data.tags.slice(0, 2).map((tag) => (
+                    <a href={tagPath(tag)}>#{tag}</a>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
