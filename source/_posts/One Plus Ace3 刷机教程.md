@@ -1,6 +1,13 @@
 ---
 title: One Plus Ace3的刷机教程
 date: "2025-12-17"
+categories:
+  - 刷机教程
+  - 一加
+tags:
+  - 一加Ace3
+  - TWRP
+  - Bootloader解锁
 ---
 
 # One Plus Ace3的刷机教程
@@ -36,5 +43,4 @@ date: "2025-12-17"
 ![截图](/images/1.png)
 
 这样子就不担心刷机后变砖了
-
 

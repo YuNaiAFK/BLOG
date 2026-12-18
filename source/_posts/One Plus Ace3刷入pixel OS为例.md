@@ -1,6 +1,13 @@
 ---
 title: One Plus ace3刷入第三方Rom
 date: "2025-12-24"
+categories:
+  - 刷机教程
+  - 一加
+tags:
+  - 一加Ace3
+  - PixelOS
+  - 第三方ROM
 ---
 
 # 以One Plus ace3刷入pixel OS为例

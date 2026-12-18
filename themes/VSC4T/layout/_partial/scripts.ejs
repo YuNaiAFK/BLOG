@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
   });
 });
 </script>
-<script src="<%- url_for('js/toc.js') %>"></script>
+<script src="<%- url_for('js/toc-highlight.js') %>"></script>
 
 <!-- Scripts -->
 <script>
@@ -72,7 +72,9 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
 <!-- 添加所有需要的脚本 -->
 <script src="<%- url_for('js/main.js') %>"></script>
+<% if (page.layout === 'search'){ %>
 <script src="<%- url_for('js/search.js') %>"></script>
+<% } %>
 <% if (page.layout === 'categories'){ %>
 <script src="<%- url_for('js/categories-toggle.js') %>"></script>
 <% } %>
