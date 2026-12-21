@@ -13,8 +13,8 @@ const headings = Astro.props.headings.filter((heading) => heading.depth === 2 ||
 ---
 {
   headings.length > 0 && (
-    <nav class="toc" aria-label="文章目录">
-      <p class="toc-title">目录</p>
+    <nav class="toc" aria-label="文章目錄">
+      <p class="toc-title">目錄</p>
       <ul class="toc-list">
         {headings.map((heading) => (
           <li class:list={['toc-item', `toc-depth-${heading.depth}`]}>

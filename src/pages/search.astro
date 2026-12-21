@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="搜索" description="搜索白子博客的全部文章：按关键词查找标题、标签、简介和正文。">
+<BaseLayout title="搜尋" description="搜尋白子部落格的全部文章：依關鍵字查詢標題、標籤、簡介與內文。">
   <div class="wrap narrow">
     <header class="page-head">
       <p class="eyebrow">SEARCH</p>
-      <h1>搜索</h1>
-      <p class="page-desc">输入关键词，在全部文章中查找标题、标签与正文内容。</p>
+      <h1>搜尋</h1>
+      <p class="page-desc">輸入關鍵字，在全部文章中搜尋標題、標籤與內文。</p>
     </header>
 
     <div class="search-box">
@@ -17,8 +17,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <input
         id="search-input"
         type="search"
-        placeholder="搜索文章…"
-        aria-label="搜索文章"
+        placeholder="搜尋文章…"
+        aria-label="搜尋文章"
         autocomplete="off"
         spellcheck="false"
       />
@@ -27,7 +27,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
     <ol id="search-results" class="search-results"></ol>
     <noscript>
-      <p class="search-empty">搜索需要启用 JavaScript。</p>
+      <p class="search-empty">搜尋需要啟用 JavaScript。</p>
     </noscript>
   </div>
 
@@ -48,7 +48,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     if (input && statusEl && resultsEl) {
       let entries: SearchEntry[] | null = null;
       let loadFailed = false;
-      const defaultStatus = '试试搜索：TWRP、PixelOS、Magisk、Y700';
+      const defaultStatus = '試試搜尋：TWRP、PixelOS、Magisk、Y700';
 
       const load = async () => {
         try {
@@ -57,7 +57,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           entries = (await response.json()) as SearchEntry[];
         } catch (error) {
           loadFailed = true;
-          console.error('搜索索引加载失败', error);
+          console.error('搜尋索引載入失敗', error);
         }
       };
 
@@ -100,7 +100,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         const query = rawQuery.trim();
 
         if (!entries) {
-          statusEl.textContent = loadFailed ? '搜索索引加载失败，请稍后再试。' : '正在加载搜索索引…';
+          statusEl.textContent = loadFailed ? '搜尋索引載入失敗，請稍後再試。' : '正在載入搜尋索引…';
           return;
         }
         if (!query) {
@@ -131,10 +131,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         scored.sort((a, b) => b.score - a.score);
 
         if (scored.length === 0) {
-          statusEl.textContent = `没有找到与「${query}」相关的文章`;
+          statusEl.textContent = `找不到與「${query}」相關的文章`;
           return;
         }
-        statusEl.textContent = `找到 ${scored.length} 篇相关文章`;
+        statusEl.textContent = `找到 ${scored.length} 篇相關文章`;
 
         for (const { entry } of scored) {
           const item = document.createElement('li');
@@ -184,7 +184,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       const initial = new URLSearchParams(window.location.search).get('q') ?? '';
       input.value = initial;
-      statusEl.textContent = '正在加载搜索索引…';
+      statusEl.textContent = '正在載入搜尋索引…';
       load().then(() => render(initial));
       if (initial) input.focus();
     }

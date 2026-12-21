@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getSortedPosts, formatDate } from '../lib/posts';
 
-/** 把 Markdown 尽量还原为可搜索的纯文本。 */
+/** 把 Markdown 儘量還原為可搜尋的純文字。 */
 function plainText(markdown: string): string {
   return markdown
     .replace(/```[\s\S]*?```/g, ' ')

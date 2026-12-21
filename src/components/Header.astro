@@ -3,10 +3,10 @@ import ThemeToggle from './ThemeToggle.astro';
 
 const pathname = Astro.url.pathname;
 const links = [
-  { href: '/', label: '首页' },
+  { href: '/', label: '首頁' },
   { href: '/archives/', label: '文章' },
-  { href: '/tags/', label: '标签' },
-  { href: '/about/', label: '关于' },
+  { href: '/tags/', label: '標籤' },
+  { href: '/about/', label: '關於' },
 ];
 
 function isActive(href: string): boolean {
@@ -19,7 +19,7 @@ function isActive(href: string): boolean {
 ---
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="白子的博客 · 首页">
+    <a class="brand" href="/" aria-label="白子的部落格 · 首頁">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <path d="M12 2.6v18.8M3.9 7.3l16.2 9.4M20.1 7.3 3.9 16.7" />
@@ -31,7 +31,7 @@ function isActive(href: string): boolean {
       </span>
     </a>
 
-    <nav class="site-nav" aria-label="主导航">
+    <nav class="site-nav" aria-label="主導航">
       {
         links.map((link) => (
           <a
@@ -46,7 +46,7 @@ function isActive(href: string): boolean {
     </nav>
 
     <div class="header-actions">
-      <a class="icon-btn" href="/search/" aria-label="搜索文章" title="搜索">
+      <a class="icon-btn" href="/search/" aria-label="搜尋文章" title="搜尋">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="6.5" />
           <path d="m16 16 4.5 4.5" />

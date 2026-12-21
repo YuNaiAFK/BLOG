@@ -1,115 +1,117 @@
-# 白子的博客
+# 白子的部落格
 
-白子的个人博客：记录手机刷机、ROM 折腾、维修经验，以及一些技术话题和二次元分享。
+白子的個人部落格：記錄手機刷機、ROM 折騰、維修經驗，以及一些技術話題和二次元分享。
 
-线上地址：<https://dhqz.edu.eu.org>
+線上地址：<https://dhqz.edu.eu.org>
 
-## 技术栈
+網站介面與文章語言：繁體中文（台灣，`zh-TW`）。
 
-- [Astro](https://astro.build) 7 —— 纯静态输出，没有前端 UI 框架运行时
-- TypeScript + Astro Content Collections（Markdown 文章与页面）
-- Shiki 构建时代码高亮
+## 技術棧
+
+- [Astro](https://astro.build) 7 —— 純靜態輸出，沒有前端 UI 框架執行時
+- TypeScript + Astro Content Collections（Markdown 文章與頁面）
+- Shiki 構建時程式碼高亮
 - `@astrojs/rss`、`@astrojs/sitemap`
-- 自研主题：浅色 / 深色切换、响应式布局、文章目录、代码复制、无需后端的全文搜索
-- Cloudflare Pages 自动部署（`main` 分支推送即构建）
+- 自研主題：淺色 / 深色切換、響應式佈局、文章目錄、程式碼複製、無需後端的全文搜尋
+- Cloudflare Pages 自動部署（`main` 分支推送即構建）
 
-## 快速开始
+## 快速開始
 
-需要 Node.js `>= 22.23.4`（仓库里的 `.node-version` 为 `24`，Cloudflare Pages 也会读取它）。
+需要 Node.js `>= 22.23.4`（倉庫裡的 `.node-version` 為 `24`，Cloudflare Pages 也會讀取它）。
 
 ```bash
 npm install
-npm run dev       # 本地开发：http://localhost:4321
-npm run build     # 构建到 public/
-npm run preview   # 预览构建产物
+npm run dev       # 本地開發：http://localhost:4321
+npm run build     # 構建到 public/
+npm run preview   # 預覽構建產物
 ```
 
-> `public/` 是构建输出目录（已 gitignore），静态资源源目录是 `static/`。
-> 这样配置是为了沿用 Cloudflare Pages 项目现有的「构建命令 `npm run build`、输出目录 `public`」设置，无需改动部署面板。
+> `public/` 是構建輸出目錄（已 gitignore），靜態資源源目錄是 `static/`。
+> 這樣配置是為了沿用 Cloudflare Pages 專案現有的「構建命令 `npm run build`、輸出目錄 `public`」設定，無需改動部署面板。
 
-## 目录结构
+## 目錄結構
 
 ```text
 ├─ astro.config.mjs          # site、outDir=public、publicDir=static、sitemap、Shiki
 ├─ src/
-│  ├─ content.config.ts      # 内容集合的 front matter 校验（zod）
+│  ├─ content.config.ts      # 內容集合的 front matter 校驗（zod）
 │  ├─ content/
 │  │  ├─ blog/               # 文章（Markdown）
-│  │  └─ pages/about.md      # 关于页
+│  │  └─ pages/about.md      # 關於頁
 │  ├─ components/            # Header / Footer / PostRow / Toc / ThemeToggle
-│  ├─ layouts/BaseLayout.astro   # HTML 骨架、SEO、主题初始化、代码复制
-│  ├─ lib/posts.ts           # 排序、日期、阅读时间、标签统计
+│  ├─ layouts/BaseLayout.astro   # HTML 骨架、SEO、主題初始化、程式碼複製
+│  ├─ lib/posts.ts           # 排序、日期、閱讀時間、標籤統計
 │  ├─ pages/
-│  │  ├─ index.astro         # 首页
-│  │  ├─ archives.astro      # /archives/ 文章归档
-│  │  ├─ posts/[id].astro    # /posts/<slug>/ 文章页
-│  │  ├─ tags/index.astro    # /tags/ 标签总览
-│  │  ├─ tags/[tag].astro    # /tags/<tag>/ 标签文章列表
+│  │  ├─ index.astro         # 首頁
+│  │  ├─ archives.astro      # /archives/ 文章歸檔
+│  │  ├─ posts/[id].astro    # /posts/<slug>/ 文章頁
+│  │  ├─ tags/index.astro    # /tags/ 標籤總覽
+│  │  ├─ tags/[tag].astro    # /tags/<tag>/ 標籤文章列表
 │  │  ├─ about.astro         # /about/
-│  │  ├─ search.astro        # /search/ 搜索页（客户端脚本）
-│  │  ├─ search-index.json.ts# 构建时生成 /search-index.json
+│  │  ├─ search.astro        # /search/ 搜尋頁（客戶端指令碼）
+│  │  ├─ search-index.json.ts# 構建時生成 /search-index.json
 │  │  ├─ rss.xml.ts          # /rss.xml
 │  │  └─ 404.astro           # /404.html
-│  ├─ data/site.ts           # 站点标题、描述、作者、GitHub 等
-│  └─ styles/global.css      # 设计变量与全部样式
-├─ static/                   # 原样复制到输出目录：favicon、og.png、images、_redirects、_headers、robots.txt
-└─ public/                   # 构建产物（已忽略）
+│  ├─ data/site.ts           # 站點標題、描述、作者、GitHub 等
+│  └─ styles/global.css      # 設計變數與全部樣式
+├─ static/                   # 原樣複製到輸出目錄：favicon、og.png、images、_redirects、_headers、robots.txt
+└─ public/                   # 構建產物（已忽略）
 ```
 
-## 写文章
+## 寫文章
 
-在 `src/content/blog/` 下新建 `my-post.md`，文件名就是 slug，文章地址为 `/posts/my-post/`。
+在 `src/content/blog/` 下新建 `my-post.md`，檔名就是 slug，文章地址為 `/posts/my-post/`。
 
 ```yaml
 ---
-title: 文章标题
-date: "2026-01-01"          # 只要日期；或带时区的完整时间，如 "2026-10-19T19:53:50+08:00"
-# updated: "2026-10-31T01:45:22+08:00"   # 可选，文章页会显示「更新于」
-description: 一句话摘要，会显示在卡片、搜索结果和 SEO 元信息里。
+title: 文章標題
+date: "2026-01-01"          # 只要日期；或帶時區的完整時間，如 "2026-10-19T19:53:50+08:00"
+# updated: "2026-10-31T01:45:22+08:00"   # 可選，文章頁會顯示「更新於」
+description: 一句話摘要，會顯示在卡片、搜尋結果和 SEO 元資訊裡。
 tags:
-  - 标签一
-  - 标签二
+  - 標籤一
+  - 標籤二
 draft: false
 ---
 
-正文使用 Markdown。需要目录的话，用 `##` / `###` 写小节标题即可。
+正文使用 Markdown。需要目錄的話，用 `##` / `###` 寫小節標題即可。
 ```
 
-- `description` 必填；`tags` 可省略；`draft: true` 的文章不会生成页面。
-- 图片放在 `static/images/`，正文里用 `/images/xxx.png` 引用。
-- 纯日期按 UTC 零点解析、按 `Asia/Shanghai` 显示为 `YYYY-MM-DD`；带时区的时间戳（如 `+08:00`）会额外显示到分钟（`YYYY-MM-DD HH:mm`），并可用 `updated` 标注更新时间。
-- 新增/修改标签不需要额外配置，标签页与搜索索引会在 `npm run build` 时自动生成。
+- `description` 必填；`tags` 可省略；`draft: true` 的文章不會生成頁面。
+- 圖片放在 `static/images/`，正文裡用 `/images/xxx.png` 引用。
+- 純日期按 UTC 零點解析、按 `Asia/Shanghai` 顯示為 `YYYY-MM-DD`；帶時區的時間戳（如 `+08:00`）會額外顯示到分鐘（`YYYY-MM-DD HH:mm`），並可用 `updated` 標註更新時間。
+- 新增/修改標籤不需要額外配置，標籤頁與搜尋索引會在 `npm run build` 時自動生成。
 
-## 路由一览
+## 路由一覽
 
-| 路径 | 说明 |
+| 路徑 | 說明 |
 | --- | --- |
-| `/` | 首页：Hero、最近更新、标签云 |
-| `/archives/` | 按年份分组的全部文章 |
-| `/posts/<slug>/` | 文章页（目录、阅读时间、上一篇 / 下一篇、代码复制） |
-| `/tags/`、`/tags/<tag>/` | 标签总览与标签文章列表 |
-| `/search/`、`/search-index.json` | 搜索页与构建时生成的搜索索引（来源：`src/pages/search-index.json.ts`） |
-| `/about/` | 关于页（`src/content/pages/about.md`） |
-| `/rss.xml`、`/sitemap-index.xml`、`/robots.txt` | 订阅、站点地图与爬虫规则 |
-| `/404.html` | 自定义 404（`noindex`） |
+| `/` | 首頁：Hero、最近更新、標籤雲 |
+| `/archives/` | 按年份分組的全部文章 |
+| `/posts/<slug>/` | 文章頁（目錄、閱讀時間、上一篇 / 下一篇、程式碼複製） |
+| `/tags/`、`/tags/<tag>/` | 標籤總覽與標籤文章列表 |
+| `/search/`、`/search-index.json` | 搜尋頁與構建時生成的搜尋索引（來源：`src/pages/search-index.json.ts`） |
+| `/about/` | 關於頁（`src/content/pages/about.md`） |
+| `/rss.xml`、`/sitemap-index.xml`、`/robots.txt` | 訂閱、站點地圖與爬蟲規則 |
+| `/404.html` | 自定義 404（`noindex`） |
 
 ## 部署
 
-Cloudflare Pages 项目：`shiroko9008-blog`，自定义域名 `dhqz.edu.eu.org`。
+Cloudflare Pages 專案：`shiroko9008-blog`，自定義域名 `dhqz.edu.eu.org`。
 
 - Production branch：`main`
 - Build command：`npm run build`
 - Output directory：`public`
-- Node 版本：仓库根目录的 `.node-version`
+- Node 版本：倉庫根目錄的 `.node-version`
 
-把改动推到 `main` 即会自动构建上线。本地可先 `npm run build` 确认无报错。
+把改動推到 `main` 即會自動構建上線。本地可先 `npm run build` 確認無報錯。
 
-`static/_redirects` 里保留了旧 Hexo 时代的文章永久链接（中文 / 空格 / `[搬运]` 的百分号编码形式）到新 `/posts/<slug>/` 地址的 301 跳转，以及旧 `/categories/*` 到 `/tags/` 的跳转。这些规则只在 Cloudflare Pages 上生效。
+`static/_redirects` 裡保留了舊 Hexo 時代的文章永久連結（中文 / 空格 / `[搬運]` 的百分號編碼形式）到新 `/posts/<slug>/` 地址的 301 跳轉，以及舊 `/categories/*` 到 `/tags/` 的跳轉。這些規則只在 Cloudflare Pages 上生效。
 
-## 从 Hexo 迁移的说明
+## 從 Hexo 遷移的說明
 
-- 旧 Hexo 配置、VSC4T 主题、scaffolds 与 `source/` 已移除，完整历史仍可在 git 中找到。
-- 5 篇文章从 `source/_posts/` 迁入 `src/content/blog/`，正文内容保持不变；只做了三处格式调整：去掉与标题重复的正文 H1，把部分原有小节标题标记为 `##` 以便生成目录，并补充了 `description` 摘要。
-- 关于页从 `source/about/index.md` 迁入 `src/content/pages/about.md`；图片 `source/images/1.png` 迁入 `static/images/1.png`。
-- 旧的「刷机教程 / 一加 / 红米 / 联想」层级分类不再保留，统一使用标签（一加Ace3、红米K40、联想拯救者Y700、TWRP、Magisk、Root、GSI、PixelOS、第三方ROM、Bootloader解锁）。
-- 旧的 `/tags/...` 地址与 `/search/`、`/about/`、`/archives/` 保持不变；文章永久链接改为英文 slug。
+- 舊 Hexo 配置、VSC4T 主題、scaffolds 與 `source/` 已移除，完整歷史仍可在 git 中找到。
+- 5 篇文章從 `source/_posts/` 遷入 `src/content/blog/`，正文內容保持不變；只做了三處格式調整：去掉與標題重複的正文 H1，把部分原有小節標題標記為 `##` 以便生成目錄，並補充了 `description` 摘要。
+- 關於頁從 `source/about/index.md` 遷入 `src/content/pages/about.md`；圖片 `source/images/1.png` 遷入 `static/images/1.png`。
+- 舊的「刷機教程 / 一加 / 紅米 / 聯想」層級分類不再保留，統一使用標籤（一加Ace3、紅米K40、聯想拯救者Y700、TWRP、Magisk、Root、GSI、PixelOS、第三方ROM、Bootloader解鎖）。
+- 舊的 `/tags/...` 地址與 `/search/`、`/about/`、`/archives/` 保持不變；文章永久連結改為英文 slug。

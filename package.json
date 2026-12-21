@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "白子的个人博客 —— 手机刷机、ROM 折腾与技术随笔",
+  "description": "白子的個人部落格 —— 手機刷機、ROM 折騰與技術隨筆",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

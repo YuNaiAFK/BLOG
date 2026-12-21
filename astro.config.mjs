@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Cloudflare Pages 项目现有配置：构建命令 `npm run build`，输出目录 `public`。
-// 因此这里把构建产物放在 public/，把静态资源源目录改为 static/。
+// Cloudflare Pages 專案現有配置：構建命令 `npm run build`，輸出目錄 `public`。
+// 因此這裡把構建產物放在 public/，把靜態資源源目錄改為 static/。
 export default defineConfig({
   site: 'https://dhqz.edu.eu.org',
   outDir: './public',

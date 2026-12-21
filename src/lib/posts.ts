@@ -40,7 +40,7 @@ function getParts(date: Date): DateParts {
   return result as unknown as DateParts;
 }
 
-/** 按 Asia/Shanghai 时区输出 YYYY-MM-DD。 */
+/** 按 Asia/Shanghai 時區輸出 YYYY-MM-DD。 */
 export function formatDate(date: Date): string {
   const p = getParts(date);
   return `${p.year}-${p.month}-${p.day}`;
@@ -50,13 +50,13 @@ export function formatMonthDay(date: Date): string {
   return formatDate(date).slice(5, 10);
 }
 
-/** 按 Asia/Shanghai 时区输出 YYYY-MM-DD HH:mm。 */
+/** 按 Asia/Shanghai 時區輸出 YYYY-MM-DD HH:mm。 */
 export function formatDateTime(date: Date): string {
   const p = getParts(date);
   return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
 }
 
-/** 纯日期（YYYY-MM-DD）会被解析为 UTC 零点；带时区的时间戳则不是。 */
+/** 純日期（YYYY-MM-DD）會被解析為 UTC 零點；帶時區的時間戳則不是。 */
 export function hasExplicitTime(date: Date): boolean {
   return (
     date.getUTCHours() !== 0 ||
@@ -66,17 +66,17 @@ export function hasExplicitTime(date: Date): boolean {
   );
 }
 
-/** 列表与文章头使用：只有日期时显示 YYYY-MM-DD，带时间时显示到分钟。 */
+/** 列表與文章頭使用：只有日期時顯示 YYYY-MM-DD，帶時間時顯示到分鐘。 */
 export function formatPostDate(date: Date): string {
   return hasExplicitTime(date) ? formatDateTime(date) : formatDate(date);
 }
 
-/** 年份按 Asia/Shanghai 时区计算，避免跨年时间戳被分到错误年份。 */
+/** 年份按 Asia/Shanghai 時區計算，避免跨年時間戳被分到錯誤年份。 */
 export function getPostYear(date: Date): number {
   return Number(getParts(date).year);
 }
 
-/** 粗略估算阅读时间：中文 350 字/分钟，英文 200 词/分钟。 */
+/** 粗略估算閱讀時間：中文 350 字/分鐘，英文 200 詞/分鐘。 */
 export function readingMinutes(body = ''): number {
   const text = body
     .replace(/```[\s\S]*?```/g, ' ')
@@ -92,7 +92,7 @@ export interface TagCount {
   count: number;
 }
 
-/** 统计标签，按文章数倒序、名称升序排列。 */
+/** 統計標籤，按文章數倒序、名稱升序排列。 */
 export function getAllTags(posts: BlogPost[]): TagCount[] {
   const counts = new Map<string, number>();
   for (const post of posts) {
@@ -102,7 +102,7 @@ export function getAllTags(posts: BlogPost[]): TagCount[] {
   }
   return [...counts.entries()]
     .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN'));
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-TW'));
 }
 
 export function tagPath(tag: string): string {

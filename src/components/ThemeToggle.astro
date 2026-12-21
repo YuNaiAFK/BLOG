@@ -1,12 +1,12 @@
 ---
-// 主题的初始值由 BaseLayout 里的阻塞脚本在首屏绘制前设置，这里只负责切换。
+// 主題的初始值由 BaseLayout 裡的阻塞指令碼在首屏繪製前設定，這裡只負責切換。
 ---
 <button
   type="button"
   class="icon-btn theme-toggle"
   data-theme-toggle
-  aria-label="切换深浅色主题"
-  title="切换深浅色主题"
+  aria-label="切換深淺色主題"
+  title="切換深淺色主題"
 >
   <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
@@ -26,7 +26,7 @@
       try {
         localStorage.setItem('theme', next);
       } catch {
-        /* localStorage 不可用时只在当前页面生效 */
+        /* localStorage 不可用時只在當前頁面生效 */
       }
     });
   });

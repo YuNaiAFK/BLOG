@@ -5,12 +5,12 @@ import { getSortedPosts, getAllTags, tagPath } from '../../lib/posts';
 const posts = await getSortedPosts();
 const tags = getAllTags(posts);
 ---
-<BaseLayout title="标签" description="按标签浏览白子博客的全部文章。">
+<BaseLayout title="標籤" description="依標籤瀏覽白子部落格的全部文章。">
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">TAGS</p>
-      <h1>标签</h1>
-      <p class="page-desc">共 {tags.length} 个标签。挑一个感兴趣的话题开始吧。</p>
+      <h1>標籤</h1>
+      <p class="page-desc">共 {tags.length} 個標籤。挑一個感興趣的話題開始吧。</p>
     </header>
     <div class="tag-cloud tag-cloud-large">
       {

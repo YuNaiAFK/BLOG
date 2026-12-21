@@ -24,7 +24,7 @@ const ogImage = new URL('/og.png', SITE.url).toString();
 const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.tagline}`;
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-TW">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,7 +40,7 @@ const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE
     <meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)" />
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:type" content={type} />
-    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale" content="zh_TW" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -69,13 +69,13 @@ const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE
                 : 'light';
           document.documentElement.dataset.theme = theme;
         } catch {
-          /* localStorage 不可用时保持默认浅色主题 */
+          /* localStorage 不可用時保持預設淺色主題 */
         }
       })();
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">跳到正文</a>
+    <a class="skip-link" href="#main">跳至主要內容</a>
     <Header />
     <main id="main">
       <slot />
@@ -83,27 +83,27 @@ const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE
     <Footer />
 
     <script>
-      // 为正文中的每个代码块添加复制按钮
+      // 為正文中的每個程式碼塊新增複製按鈕
       document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
         if (pre.querySelector('.copy-btn')) return;
 
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'copy-btn';
-        button.textContent = '复制';
-        button.setAttribute('aria-label', '复制代码');
+        button.textContent = '複製';
+        button.setAttribute('aria-label', '複製程式碼');
 
         button.addEventListener('click', async () => {
           const code = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
           try {
             await navigator.clipboard.writeText(code);
-            button.textContent = '已复制';
+            button.textContent = '已複製';
             button.classList.add('copied');
           } catch {
-            button.textContent = '复制失败';
+            button.textContent = '複製失敗';
           }
           window.setTimeout(() => {
-            button.textContent = '复制';
+            button.textContent = '複製';
             button.classList.remove('copied');
           }, 1600);
         });
